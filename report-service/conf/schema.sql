@@ -1,0 +1,25 @@
+CREATE DATABASE IF NOT EXISTS report_service_db
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE report_service_db;
+
+CREATE TABLE IF NOT EXISTS product_reports (
+  product_id BIGINT NOT NULL PRIMARY KEY,
+  product_name VARCHAR(255) NOT NULL,
+  stock_quantity INT NOT NULL DEFAULT 0,
+  sold_quantity INT NOT NULL DEFAULT 0,
+  revenue DECIMAL(15,2) NOT NULL DEFAULT 0.00,
+  cost DECIMAL(15,2) NOT NULL DEFAULT 0.00,
+  profit DECIMAL(15,2) NOT NULL DEFAULT 0.00,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS order_reports (
+  order_id BIGINT NOT NULL PRIMARY KEY,
+  customer_name VARCHAR(255) NOT NULL,
+  customer_email VARCHAR(255) NULL,
+  total_amount DECIMAL(15,2) NOT NULL DEFAULT 0.00,
+  status VARCHAR(50) NOT NULL,
+  created_at TIMESTAMP NULL,
+  updated_at TIMESTAMP NULL
+);

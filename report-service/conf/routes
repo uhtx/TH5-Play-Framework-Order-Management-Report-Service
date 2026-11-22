@@ -1,0 +1,5 @@
+GET     /health              controllers.ReportController.health
+GET     /reports/summary     controllers.ReportController.summary
+GET     /reports/products    controllers.ReportController.products
+GET     /reports/orders      controllers.ReportController.orders
+POST    /reports/sync        controllers.ReportController.sync
