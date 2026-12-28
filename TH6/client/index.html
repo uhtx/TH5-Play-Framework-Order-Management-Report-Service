@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TH6 - Hệ thống bán hàng</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header><h1>Quản lý mua hàng TH6</h1></header>
+  <main>
+    <nav>
+      <button data-view="shop">Sản phẩm</button>
+      <button data-view="cart">Giỏ hàng</button>
+      <button data-view="orders">Đơn hàng</button>
+      <button data-view="reports">Thống kê</button>
+    </nav>
+    <section id="shop" class="view">
+      <h2>Danh sách sản phẩm</h2>
+      <div id="product-list" class="grid"></div>
+    </section>
+    <section id="cart" class="view" hidden>
+      <h2>Giỏ hàng</h2>
+      <div id="cart-items"></div>
+      <label>Tên khách hàng <input id="customer-name"></label>
+      <label>Email khách hàng <input id="customer-email" type="email"></label>
+      <button id="checkout">Xác nhận đặt hàng</button>
+      <div id="checkout-result"></div>
+    </section>
+    <section id="orders" class="view" hidden>
+      <h2>Danh sách đơn hàng</h2>
+      <button id="load-orders">Tải đơn hàng</button>
+      <div id="order-list"></div>
+    </section>
+    <section id="reports" class="view" hidden>
+      <h2>Thống kê</h2>
+      <div class="report-actions">
+        <button id="sync-reports">Tạo/cập nhật báo cáo</button>
+      </div>
+      <div id="report-summary"></div>
+      <h3>Báo cáo sản phẩm</h3>
+      <div id="product-reports"></div>
+      <h3>Báo cáo đơn hàng</h3>
+      <div id="order-reports"></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

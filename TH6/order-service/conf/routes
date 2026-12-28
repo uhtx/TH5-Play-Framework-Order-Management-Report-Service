@@ -1,0 +1,12 @@
+GET     /health                  controllers.OrderController.health
+GET     /orders                  controllers.OrderController.list(request: play.mvc.Http.Request)
+GET     /orders/:id              controllers.OrderController.get(id: Long, request: play.mvc.Http.Request)
+POST    /orders                  controllers.OrderController.create(request: play.mvc.Http.Request)
+PUT     /orders/:id              controllers.OrderController.update(id: Long, request: play.mvc.Http.Request)
+DELETE  /orders/:id              controllers.OrderController.delete(id: Long, request: play.mvc.Http.Request)
+
+GET     /order_items             controllers.OrderItemController.list(request: play.mvc.Http.Request)
+GET     /order_items/:id         controllers.OrderItemController.get(id: Long, request: play.mvc.Http.Request)
+POST    /order_items             controllers.OrderItemController.create(request: play.mvc.Http.Request)
+PUT     /order_items/:id         controllers.OrderItemController.update(id: Long, request: play.mvc.Http.Request)
+DELETE  /order_items/:id         controllers.OrderItemController.delete(id: Long, request: play.mvc.Http.Request)

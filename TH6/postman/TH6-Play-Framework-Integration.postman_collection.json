@@ -1,0 +1,29 @@
+{
+  "info": { "name": "TH6-Play-Framework-Integration", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [
+    {"key":"base_url_auth","value":"http://localhost:9000"},
+    {"key":"base_url_product","value":"http://localhost:9001"},
+    {"key":"base_url_order","value":"http://localhost:9002"},
+    {"key":"base_url_report","value":"http://localhost:9003"},
+    {"key":"token","value":""},
+    {"key":"product_id","value":"1"},
+    {"key":"order_id","value":"1"}
+  ],
+  "item": [
+    {"name":"Đăng nhập","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":{"raw":"{{base_url_auth}}/login"},"body":{"mode":"raw","raw":"{\"userName\":\"student\",\"password\":\"123456\"}"}},"event":[{"listen":"test","script":{"exec":["pm.test('HTTP 200',()=>pm.response.to.have.status(200));","const json=pm.response.json(); pm.test('Có token',()=>pm.expect(json.token).to.be.a('string')); if(json.token) pm.collectionVariables.set('token',json.token);"]}}]},
+    {"name":"Lấy danh sách sản phẩm","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{base_url_product}}/products"},"event":[{"listen":"test","script":{"exec":["pm.test('HTTP 200',()=>pm.response.to.have.status(200));","const json=pm.response.json(); pm.test('Danh sách là mảng',()=>pm.expect(json).to.be.an('array'));"]}}]},
+    {"name":"Tạo đơn hàng","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"url":"{{base_url_order}}/orders","body":{"mode":"raw","raw":"{\"customer_name\":\"Nguyen Van A\",\"customer_email\":\"a@example.com\",\"items\":[{\"product_id\":{{product_id}},\"quantity\":1,\"unit_price\":0}]}"}},"event":[{"listen":"test","script":{"exec":["pm.test('Tạo đơn thành công',()=>pm.response.to.have.status(200));","const json=pm.response.json(); pm.test('Có mã đơn và items',()=>{pm.expect(json.id).to.be.a('number');pm.expect(json.items).to.be.an('array');}); pm.collectionVariables.set('order_id',json.id);"]}}]},
+    {"name":"Tạo chi tiết đơn hàng","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"url":"{{base_url_order}}/order_items","body":{"mode":"raw","raw":"{\"order_id\":{{order_id}},\"product_id\":{{product_id}},\"quantity\":1}"}}},
+    {"name":"Cập nhật tồn kho","request":{"method":"PUT","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"url":"{{base_url_product}}/products/{{product_id}}","body":{"mode":"raw","raw":"{\"decrement\":1}"}}},
+    {"name":"Cập nhật trạng thái đơn","request":{"method":"PUT","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"url":"{{base_url_order}}/orders/{{order_id}}","body":{"mode":"raw","raw":"{\"status\":\"completed\"}"}}},
+    {"name":"Tạo báo cáo đơn hàng","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{base_url_report}}/reports/orders"}},
+    {"name":"Tạo báo cáo sản phẩm","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{base_url_report}}/reports/products"}},
+    {"name":"Danh sách báo cáo đơn hàng","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{base_url_report}}/reports/orders"}},
+    {"name":"Báo cáo đơn hàng theo ID","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{base_url_report}}/reports/orders/{{order_id}}"}},
+    {"name":"Danh sách báo cáo sản phẩm","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{base_url_report}}/reports/products"}},
+    {"name":"Báo cáo sản phẩm theo ID","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{base_url_report}}/reports/products/{{product_id}}"}},
+    {"name":"Token không hợp lệ","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer invalid-token"}],"url":"{{base_url_product}}/products"},"event":[{"listen":"test","script":{"exec":["pm.test('HTTP 401',()=>pm.response.to.have.status(401));"]}}]},
+    {"name":"Sản phẩm không tồn tại","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{base_url_product}}/products/999999"},"event":[{"listen":"test","script":{"exec":["pm.test('HTTP 404',()=>pm.response.to.have.status(404));"]}}]},
+    {"name":"Số lượng không hợp lệ","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"url":"{{base_url_order}}/orders","body":{"mode":"raw","raw":"{\"customer_name\":\"Test\",\"items\":[{\"product_id\":{{product_id}},\"quantity\":0}]}"}},"event":[{"listen":"test","script":{"exec":["pm.test('HTTP 400',()=>pm.response.to.have.status(400));"]}}]}
+  ]
+}

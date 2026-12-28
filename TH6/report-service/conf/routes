@@ -1,0 +1,9 @@
+GET     /health              controllers.ReportController.health
+GET     /reports/summary     controllers.ReportController.summary(request: play.mvc.Http.Request)
+GET     /reports/products    controllers.ReportController.products(request: play.mvc.Http.Request)
+GET     /reports/products/:id controllers.ReportController.product(id: Long, request: play.mvc.Http.Request)
+GET     /reports/orders      controllers.ReportController.orders(request: play.mvc.Http.Request)
+GET     /reports/orders/:id  controllers.ReportController.order(id: Long, request: play.mvc.Http.Request)
+POST    /reports/orders      controllers.ReportController.createOrders(request: play.mvc.Http.Request)
+POST    /reports/products    controllers.ReportController.createProducts(request: play.mvc.Http.Request)
+POST    /reports/sync        controllers.ReportController.sync(request: play.mvc.Http.Request)

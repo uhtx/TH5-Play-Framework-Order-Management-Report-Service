@@ -1,0 +1,6 @@
+GET     /health             controllers.ProductController.health
+GET     /products           controllers.ProductController.list(request: play.mvc.Http.Request)
+GET     /products/:id       controllers.ProductController.get(id: Long, request: play.mvc.Http.Request)
+POST    /products           controllers.ProductController.create(request: play.mvc.Http.Request)
+PUT     /products/:id       controllers.ProductController.update(id: Long, request: play.mvc.Http.Request)
+DELETE  /products/:id       controllers.ProductController.delete(id: Long, request: play.mvc.Http.Request)
